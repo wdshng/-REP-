@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { reqLogin } from "../../api/user";
 import { setToken, getToken } from "../../utils/token";
+import { LoginData } from "./type/data";
 
 const useUserStore = defineStore('userStore', {
     state: ():any => {
@@ -9,7 +10,7 @@ const useUserStore = defineStore('userStore', {
         }
     },
     actions: {
-        async userLogin(data:any) {
+        async userLogin(data:LoginData) {
             const result = await reqLogin(data)
             
             if (result.status === 200) {

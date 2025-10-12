@@ -22,8 +22,6 @@ export default [
         url: '/api/user/login',
         method: 'post',
         response: ({body}:any) => {
-            console.log(body);
-            
            const { username, password } = body 
            const checkUser = createUserList().find(item => item.password === password && item.username === username)
            if (!checkUser) {
